@@ -5,7 +5,25 @@
 <title>JusticeBytes – Cyber Crime Evidence Preservation</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  async function submitReport() {
+    const reportData = {
+      name: document.getElementById("name").value,
+      description: document.getElementById("description").value
+    };
 
+    const response = await fetch("http://localhost:5000/report", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(reportData)
+    });
+
+    const data = await response.json();
+    alert(data.message);
+  }
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{min-height:100vh;background:linear-gradient(120deg,#1e3c72,#4379b3)}
@@ -166,7 +184,7 @@ let history=[];
 /* OTP */
 function sendOtp(){
   otpGen=Math.floor(100000+Math.random()*900000);
-  alert("Demo OTP: "+otpGen);
+  alert("OTP: "+otpGen);
   otp.style.display="block";
   verifyBtn.style.display="block";
 }
@@ -241,8 +259,11 @@ function generateHash(){
   history.push({date:new Date().toLocaleString(),hash:finalHashValue});
   historyData.innerHTML+=`<tr><td>${new Date().toLocaleString()}</td><td>${finalHashValue}</td></tr>`;
 
-  showSection("hash",document.querySelectorAll(".nav-btn")[1]);
+  // Automatically move to HASH section
+  const hashBtn = document.querySelectorAll(".nav-btn")[1];
+  showSection("hash", hashBtn);
 }
+
 
 /* PDF */
 function downloadPDF(){
